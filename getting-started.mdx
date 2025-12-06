@@ -1,0 +1,124 @@
+---
+title: Getting Started
+description: Step-by-step guide to setting up and using GUNA SEKAR T.J Documentation
+---
+
+## Installation and Setup
+
+Getting started with GUNA SEKAR T.J is straightforward. This guide will walk you through the initial setup process, from account creation to your first documentation project.
+
+<Steps>
+  <Step title="Create Account" icon="user">
+    Visit the GUNA SEKAR T.J website and sign up for an account. Choose between free and premium plans based on your needs.
+    ```bash
+    # No installation required - access via web browser
+    # Simply navigate to https://guna-sekar-tj.com and sign up
+    ```
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your email for a verification link and complete the account setup process.
+  </Step>
+  <Step title="Create Organization" icon="users">
+    Set up your organization or join an existing one if invited by a team member.
+  </Step>
+  <Step title="Set Up First Project" icon="folder">
+    Create your first documentation project. Give it a descriptive name and add team members.
+    <Callout kind="info">Projects help organize your documentation by topic or product.</Callout>
+  </Step>
+</Steps>
+
+## Importing Existing Documentation
+
+<Expandable title="Import Options" default-open="true">
+  <Tabs>
+    <Tab title="GitHub Repository" icon="github">
+      Connect your GitHub repository to automatically import Markdown files.
+      ```bash
+      # Grant permissions in GitHub settings
+      # Select repository to import from
+      # Choose which files to include
+      ```
+    </Tab>
+    <Tab title="Local Files" icon="file">
+      Upload individual Markdown or HTML files from your local machine.
+      ```bash
+      # Use the upload button in project settings
+      # Drag and drop files or browse for selection
+      # Files are automatically converted to our format
+      ```
+    </Tab>
+    <Tab title="URL Import" icon="link">
+      Import documentation from external URLs or APIs.
+      ```bash
+      # Provide the source URL
+      # Configure authentication if needed
+      # Set import frequency for updates
+      ```
+    </Tab>
+  </Tabs>
+</Expandable>
+
+## Basic Navigation
+
+Once set up, familiarize yourself with the main interface components.
+
+<Columns cols={2}>
+  <Card title="Dashboard" icon="home" href="#dashboard">
+    Overview of your projects, recent activity, and quick actions.
+  </Card>
+  <Card title="Projects" icon="folder" href="#projects">
+    Manage and switch between different documentation projects.
+  </Card>
+  <Card title="Editor" icon="edit" href="#editor">
+    Create and edit documentation with our rich text editor.
+  </Card>
+  <Card title="Settings" icon="settings" href="#settings">
+    Configure project settings, permissions, and integrations.
+  </Card>
+</Columns>
+
+<Callout kind="tip">Use the search function (Ctrl+K) to quickly find any documentation or setting.</Callout>
+
+## Creating Your First Page
+
+<Steps>
+  <Step title="Navigate to Project" icon="folder">
+    Select your project from the dashboard.
+  </Step>
+  <Step title="Create New Page" icon="plus">
+    Click the "New Page" button and choose a template.
+    <CodeGroup tabs="Markdown,Rich Text">
+      ```markdown
+      # My First Page
+      
+      Welcome to my documentation!
+      ```
+      ```html
+      <h1>My First Page</h1>
+      <p>Welcome to my documentation!</p>
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Add Content" icon="edit">
+    Use the editor to add text, images, and formatting.
+  </Step>
+  <Step title="Save and Publish" icon="save">
+    Save your changes and publish the page for your team.
+  </Step>
+</Steps>
+
+<ExpandableGroup>
+  <Expandable title="Troubleshooting Common Issues" default-open="false">
+    <Expandable title="Can't access project?" default-open="false">
+      Check if you've been added as a team member and have the correct permissions.
+    </Expandable>
+    <Expandable title="Import failing?" default-open="false">
+      Verify file formats and ensure you have read access to the source repository.
+    </Expandable>
+    <Expandable title="Editor not loading?" default-open="false">
+      Try refreshing the page or clearing your browser cache.
+    </Expandable>
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="success">Congratulations! You're now ready to start documenting with GUNA SEKAR T.J.</Callout>

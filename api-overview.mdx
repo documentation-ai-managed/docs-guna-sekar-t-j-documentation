@@ -1,0 +1,179 @@
+---
+title: API Overview
+description: Comprehensive guide to GUNA SEKAR T.J's API capabilities and usage
+---
+
+## API Introduction
+
+GUNA SEKAR T.J provides a powerful REST API that allows you to programmatically manage documentation, automate workflows, and integrate with other tools.
+
+<Callout kind="info">The API follows RESTful conventions and uses JSON for data exchange.</Callout>
+
+## Authentication
+
+<Steps>
+  <Step title="Get API Key" icon="key">
+    Generate an API key from your account settings.
+    ```bash
+    # Navigate to Settings > API Keys
+    # Click "Generate New Key"
+    # Copy the key securely
+    ```
+  </Step>
+  <Step title="Include in Requests" icon="send">
+    Include the API key in the Authorization header for all requests.
+    ```bash
+    curl -H "Authorization: Bearer YOUR_API_KEY" \
+         https://api.guna-sekar-tj.com/v1/projects
+    ```
+  </Step>
+  <Step title="Handle Responses" icon="check-circle">
+    Check response status codes and handle errors appropriately.
+  </Step>
+</Steps>
+
+## Core Endpoints
+
+<Expandable title="Projects API" default-open="true">
+  <Tabs>
+    <Tab title="List Projects" icon="list">
+      Retrieve all projects accessible to the authenticated user.
+      ```bash
+      GET /v1/projects
+      ```
+      <Response tabs="200,401" show-lines="false">
+        ```json
+        {
+          "projects": [
+            {
+              "id": "proj_123",
+              "name": "My Project",
+              "created_at": "2023-01-01T00:00:00Z"
+            }
+          ]
+        }
+        ```
+        ```json
+        {
+          "error": "Unauthorized"
+        }
+        ```
+      </Response>
+    </Tab>
+    <Tab title="Create Project" icon="plus">
+      Create a new documentation project.
+      ```bash
+      POST /v1/projects
+      ```
+    </Tab>
+    <Tab title="Update Project" icon="edit">
+      Modify project settings and metadata.
+      ```bash
+      PATCH /v1/projects/{project_id}
+      ```
+    </Tab>
+  </Tabs>
+</Expandable>
+
+<Expandable title="Pages API" default-open="false">
+  Manage individual documentation pages within projects.
+  <CodeGroup tabs="Create Page,Update Page">
+    ```bash
+    POST /v1/projects/{project_id}/pages
+    Content-Type: application/json
+    
+    {
+      "title": "New Page",
+      "content": "# My Documentation\n\nContent here...",
+      "format": "markdown"
+    }
+    ```
+    ```bash
+    PUT /v1/projects/{project_id}/pages/{page_id}
+    Content-Type: application/json
+    
+    {
+      "title": "Updated Title",
+      "content": "Updated content..."
+    }
+    ```
+  </CodeGroup>
+</Expandable>
+
+## Rate Limiting
+
+<Callout kind="alert">API requests are rate limited to prevent abuse. Monitor your usage and implement appropriate backoff strategies.</Callout>
+
+| Plan | Requests per Hour | Requests per Day |
+|------|-------------------|------------------|
+| Free | 1,000 | 5,000 |
+| Pro | 10,000 | 50,000 |
+| Enterprise | Unlimited | Unlimited |
+
+<Expandable title="Rate Limit Headers" default-open="false">
+  The API includes rate limit information in response headers:
+  - `X-RateLimit-Limit`: Maximum requests per hour
+  - `X-RateLimit-Remaining`: Remaining requests in current window
+  - `X-RateLimit-Reset`: Time when the limit resets (Unix timestamp)
+</Expandable>
+
+## Error Handling
+
+<ExpandableGroup>
+  <Expandable title="Common Error Codes" default-open="true">
+    <Expandable title="400 Bad Request" default-open="false">
+      The request was malformed or contained invalid data.
+    </Expandable>
+    <Expandable title="401 Unauthorized" default-open="false">
+      Authentication failed or API key is invalid.
+    </Expandable>
+    <Expandable title="403 Forbidden" default-open="false">
+      You don't have permission to access the requested resource.
+    </Expandable>
+    <Expandable title="404 Not Found" default-open="false">
+      The requested resource doesn't exist.
+    </Expandable>
+    <Expandable title="429 Too Many Requests" default-open="false">
+      Rate limit exceeded. Wait before making more requests.
+    </Expandable>
+    <Expandable title="500 Internal Server Error" default-open="false">
+      An unexpected error occurred on our side.
+    </Expandable>
+  </Expandable>
+</ExpandableGroup>
+
+## SDKs and Libraries
+
+<Columns cols={3}>
+  <Card title="JavaScript SDK" icon="code" href="#js-sdk">
+    Official JavaScript library for easy integration.
+  </Card>
+  <Card title="Python SDK" icon="code" href="#python-sdk">
+    Python library with full API coverage.
+  </Card>
+  <Card title="Community Libraries" icon="users" href="#community">
+    Third-party libraries in various languages.
+  </Card>
+</Columns>
+
+<Callout kind="tip">Use our official SDKs for the best developer experience and automatic updates.</Callout>
+
+## Webhooks
+
+<Expandable title="Webhook Configuration" default-open="false">
+  Set up webhooks to receive real-time notifications about documentation changes.
+  <Steps>
+    <Step title="Create Webhook" icon="plus">
+      Define webhook URL and select events to monitor.
+    </Step>
+    <Step title="Configure Events" icon="settings">
+      Choose from page_created, page_updated, project_deleted, etc.
+    </Step>
+    <Step title="Secure Delivery" icon="shield">
+      Use webhook secrets to verify payload authenticity.
+    </Step>
+    <Step title="Handle Payloads" icon="check">
+      Process incoming webhook payloads in your application.
+    </Step>
+  </Steps>
+</Expandable>

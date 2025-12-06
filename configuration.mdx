@@ -1,0 +1,153 @@
+---
+title: Configuration
+description: Learn how to configure GUNA SEKAR T.J for optimal documentation management
+---
+
+## Project Configuration
+
+Configuring your GUNA SEKAR T.J project allows you to customize the documentation experience to fit your team's workflow and organizational needs.
+
+<Steps>
+  <Step title="Access Settings" icon="settings">
+    Navigate to your project dashboard and click on the settings gear icon.
+  </Step>
+  <Step title="General Settings" icon="info">
+    Configure basic project information like name, description, and visibility settings.
+    ```json
+    {
+      "name": "My Project",
+      "description": "Documentation for our API",
+      "visibility": "private"
+    }
+    ```
+  </Step>
+  <Step title="Team Management" icon="users">
+    Add team members and assign roles (admin, editor, viewer).
+  </Step>
+  <Step title="Navigation Setup" icon="menu">
+    Organize your documentation structure with custom navigation menus.
+  </Step>
+</Steps>
+
+## Advanced Configuration Options
+
+<Expandable title="Integration Settings" default-open="true">
+  <Tabs>
+    <Tab title="GitHub" icon="github">
+      Connect to GitHub for version control and automated imports.
+      ```bash
+      # Configure webhook URL
+      # Set repository permissions
+      # Enable auto-sync
+      ```
+      <Callout kind="info">GitHub integration allows automatic updates when your repository changes.</Callout>
+    </Tab>
+    <Tab title="Slack" icon="message-square">
+      Set up notifications for documentation changes and mentions.
+      ```json
+      {
+        "webhook_url": "https://hooks.slack.com/...",
+        "channel": "#docs",
+        "events": ["page_created", "page_updated"]
+      }
+      ```
+    </Tab>
+    <Tab title="Custom Webhooks" icon="webhook">
+      Configure custom webhooks for third-party integrations.
+      ```json
+      {
+        "url": "https://my-app.com/webhook",
+        "secret": "your-secret-key",
+        "events": ["all"]
+      }
+      ```
+    </Tab>
+  </Tabs>
+</Expandable>
+
+## Customization Features
+
+<Columns cols={3}>
+  <Card title="Themes" icon="palette" href="#themes">
+    Choose from various themes or create custom color schemes.
+  </Card>
+  <Card title="Branding" icon="image" href="#branding">
+    Add your company logo and customize the documentation appearance.
+  </Card>
+  <Card title="Domains" icon="globe" href="#domains">
+    Use custom domains for professional documentation sites.
+  </Card>
+</Columns>
+
+<ExpandableGroup>
+  <Expandable title="Theme Configuration" default-open="false">
+    <Expandable title="Light Theme" default-open="false">
+      Configure colors for light mode viewing.
+    </Expandable>
+    <Expandable title="Dark Theme" default-open="false">
+      Set up dark mode colors and styling.
+    </Expandable>
+    <Expandable title="Custom CSS" default-open="false">
+      Add custom CSS for advanced styling options.
+    </Expandable>
+  </Expandable>
+  <Expandable title="Branding Options" default-open="false">
+    <Expandable title="Logo Upload" default-open="false">
+      Upload and position your company logo.
+    </Expandable>
+    <Expandable title="Color Palette" default-open="false">
+      Define brand colors for consistent theming.
+    </Expandable>
+  </Expandable>
+</ExpandableGroup>
+
+## Permissions and Security
+
+<Callout kind="danger">Always configure permissions carefully to protect sensitive documentation.</Callout>
+
+<Steps>
+  <Step title="Role Assignment" icon="shield">
+    Assign appropriate roles to team members based on their responsibilities.
+  </Step>
+  <Step title="Access Controls" icon="lock">
+    Set up granular permissions for different sections of your documentation.
+  </Step>
+  <Step title="Audit Logging" icon="file-text">
+    Enable logging to track changes and access patterns.
+  </Step>
+  <Step title="Two-Factor Authentication" icon="key">
+    Require 2FA for enhanced security on sensitive projects.
+  </Step>
+</Steps>
+
+<Expandable title="Security Best Practices" default-open="false">
+  - Regularly review and update team member permissions
+  - Use private repositories for sensitive documentation
+  - Enable audit logging for compliance requirements
+  - Implement SSO for enterprise environments
+</Expandable>
+
+<CodeGroup tabs="JSON,YAML">
+  ```json
+  {
+    "permissions": {
+      "admin": ["read", "write", "delete", "manage"],
+      "editor": ["read", "write"],
+      "viewer": ["read"]
+    }
+  }
+  ```
+  ```yaml
+  permissions:
+    admin:
+      - read
+      - write
+      - delete
+      - manage
+    editor:
+      - read
+      - write
+    viewer:
+      - read
+  ```
+</CodeGroup>
